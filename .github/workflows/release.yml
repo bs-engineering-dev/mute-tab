@@ -54,11 +54,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.manifest.outputs.version }}
+        # Release notes are public. Keep them addressed to people installing the
+        # extension — anything aimed at whoever is publishing it belongs in
+        # STORE_LISTING.md, not here.
         run: |
           gh release create "v${VERSION}" "dist/mute-tab-v${VERSION}.zip" \
             --title "v${VERSION}" \
-            --notes "Chrome Web Store package for Mute Tab v${VERSION}.
+            --notes "Mute Tab v${VERSION} — mute or unmute the current tab with one keyboard shortcut.
 
-          Download \`mute-tab-v${VERSION}.zip\` and upload it to the Chrome Web Store
-          Developer Dashboard. Listing copy is in \`STORE_LISTING.md\`."
+          Option+S on macOS, Alt+S on Windows and Linux. Rebind at chrome://extensions/shortcuts.
+
+          To install from source: download the zip below, unpack it, then load the folder
+          at chrome://extensions with Developer mode enabled."
           echo "Released v${VERSION}" >> "$GITHUB_STEP_SUMMARY"

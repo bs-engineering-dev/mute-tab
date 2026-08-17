@@ -21,11 +21,20 @@ credentials. Nothing is recorded, and nothing leaves your device.
 
 None. There is no data to share.
 
+## Source code
+
+The complete source is public and is about fifteen lines:
+https://github.com/bs-engineering-dev/mute-tab
+
 ## Changes
 
-Any change to this policy will be published at this URL and reflected in the
-extension's Chrome Web Store listing.
+This policy lives at
+
+https://github.com/bs-engineering-dev/mute-tab/blob/main/PRIVACY.md
+
+Any change is published there and reflected in the extension's Chrome Web Store
+listing.
 
 ## Contact
 
-<!-- TODO: your contact email — the Chrome Web Store requires a reachable one. -->
+Questions about this policy: contact@bsengineering.dev

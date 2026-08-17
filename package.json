@@ -4,6 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Chrome extension: toggle mute on the current tab with a keyboard shortcut.",
+  "homepage": "https://github.com/bs-engineering-dev/mute-tab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bs-engineering-dev/mute-tab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bs-engineering-dev/mute-tab/issues"
+  },
+  "author": "BS Engineering <contact@bsengineering.dev>",
   "scripts": {
     "test": "node --test",
     "icons": "node tools/make-icons.mjs",

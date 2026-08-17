@@ -35,7 +35,7 @@ wiring, not a copy of the logic.
 npm test        # run the test suite
 npm run icons   # regenerate icons
 npm run assets  # regenerate store screenshots and promo tiles
-npm run zip     # build dist/mute-tab.zip for store upload
+npm run zip     # build dist/mute-tab-v<version>.zip for store upload
 ```
 
 The shipped extension has no build step and no dependencies. Playwright is a dev
@@ -77,7 +77,7 @@ literal Control key.
 
 ## Verifying a change
 
-The tests cover the toggle logic against a fake `chrome.tabs`, but they cannot
-tell you the extension works in a browser. After changing anything, reload it at
-`chrome://extensions` and confirm on a real tab that audio actually stops, the
-tab's speaker icon shows muted, and a second tab on the same site keeps playing.
+The tests drive a fake `chrome.tabs`, so they check the logic, not the browser.
+After changing anything, reload at `chrome://extensions` and confirm on a real
+tab that audio stops, the tab's speaker icon shows muted, and a second tab on
+the same site keeps playing.

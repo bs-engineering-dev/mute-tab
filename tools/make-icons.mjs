@@ -25,6 +25,23 @@ const STROKES = [
   { a: [0.86, 0.33], b: [0.60, 0.67] },
 ];
 
+// The glyph is drawn where it reads best, not where it happens to be centered —
+// the X's stroke radius pushes its bounding box past the coordinates above. So
+// measure the box and shift by whatever it takes to center it. Edit the shapes
+// freely; this keeps them centered.
+const GLYPH_BOX = (() => {
+  const xs = SPEAKER.map((p) => p[0]);
+  const ys = SPEAKER.map((p) => p[1]);
+  for (const { a, b } of STROKES) {
+    xs.push(a[0] - STROKE_R, a[0] + STROKE_R, b[0] - STROKE_R, b[0] + STROKE_R);
+    ys.push(a[1] - STROKE_R, a[1] + STROKE_R, b[1] - STROKE_R, b[1] + STROKE_R);
+  }
+  return {
+    dx: 0.5 - (Math.min(...xs) + Math.max(...xs)) / 2,
+    dy: 0.5 - (Math.min(...ys) + Math.max(...ys)) / 2,
+  };
+})();
+
 function inPolygon([x, y], poly) {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -68,8 +85,10 @@ function render(size) {
           const p = [(x + (sx + 0.5) / SS) / size, (y + (sy + 0.5) / SS) / size];
           if (!inRoundedRect(p, radius)) continue;
           bg++;
-          const onStroke = STROKES.some((s) => distToSegment(p, s.a, s.b) <= STROKE_R);
-          if (inPolygon(p, SPEAKER) || onStroke) fg++;
+          // Test the glyph in its own centered space.
+          const g = [p[0] - GLYPH_BOX.dx, p[1] - GLYPH_BOX.dy];
+          const onStroke = STROKES.some((s) => distToSegment(g, s.a, s.b) <= STROKE_R);
+          if (inPolygon(g, SPEAKER) || onStroke) fg++;
         }
       }
 

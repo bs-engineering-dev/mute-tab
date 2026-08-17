@@ -3,6 +3,7 @@
   "name": "Mute Tab",
   "version": "1.0.0",
   "description": "Mute or unmute the current tab with a single keyboard shortcut. No tracking, no data collection.",
+  "homepage_url": "https://github.com/bs-engineering-dev/mute-tab",
   "permissions": ["tabs"],
   "icons": {
     "16": "icons/icon16.png",

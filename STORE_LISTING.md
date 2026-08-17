@@ -77,6 +77,7 @@ manifest.json:
   "name": "Mute Tab",
   "version": "1.0.0",
   "description": "Mute or unmute the current tab with a single keyboard shortcut. No tracking, no data collection.",
+  "homepage_url": "https://github.com/bs-engineering-dev/mute-tab",
   "permissions": ["tabs"],
   "icons": {
     "16": "icons/icon16.png",
@@ -98,6 +99,8 @@ manifest.json:
 }
 
 That's the entire extension, plus four PNG icons.
+
+Source code, issue tracker, and privacy policy: https://github.com/bs-engineering-dev/mute-tab
 ```
 
 ---
@@ -121,9 +124,20 @@ no user data. Then sign the three certifications: data is not sold to third
 parties, is not used for unrelated purposes, and is not used to determine
 creditworthiness or for lending.
 
-**Privacy policy URL** — publish `PRIVACY.md` somewhere public (a GitHub repo
-page or Gist works) and paste the URL. Fill in the contact email placeholder
-first.
+**Privacy policy URL** — paste this:
+
+```
+https://github.com/bs-engineering-dev/mute-tab/blob/main/PRIVACY.md
+```
+
+The repo is public and this URL resolves. It lists contact@bsengineering.dev as
+the contact address.
+
+**Homepage / support URL**
+
+```
+https://github.com/bs-engineering-dev/mute-tab
+```
 
 **Account:** a Chrome Web Store developer account requires a one-time $5
 registration fee before you can publish.
