@@ -1,0 +1,64 @@
+name: Release
+
+# Fires when manifest.json changes on main. The version in the manifest is the
+# single source of truth: if there is no tag for it yet, this builds the store
+# package and publishes it as a release. Bumping the version is the whole
+# release ritual — no tagging by hand.
+on:
+  push:
+    branches: [main]
+    paths: ["manifest.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need tags to know whether this version already shipped
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Read version from manifest
+        id: manifest
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Has this version already been released?
+        id: tag
+        run: |
+          if git rev-parse "v${{ steps.manifest.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "v${{ steps.manifest.outputs.version }} is already tagged — nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.tag.outputs.exists == 'false'
+        run: npm ci --omit=dev
+
+      - if: steps.tag.outputs.exists == 'false'
+        run: npm test
+
+      - if: steps.tag.outputs.exists == 'false'
+        run: npm run zip
+
+      - name: Publish release
+        if: steps.tag.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.manifest.outputs.version }}
+        run: |
+          gh release create "v${VERSION}" "dist/mute-tab-v${VERSION}.zip" \
+            --title "v${VERSION}" \
+            --notes "Chrome Web Store package for Mute Tab v${VERSION}.
+
+          Download \`mute-tab-v${VERSION}.zip\` and upload it to the Chrome Web Store
+          Developer Dashboard. Listing copy is in \`STORE_LISTING.md\`."
+          echo "Released v${VERSION}" >> "$GITHUB_STEP_SUMMARY"

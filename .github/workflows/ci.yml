@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # The only dependency is Playwright, and that is for regenerating store
+      # assets, not for the tests. Skipping dev deps keeps CI to a few seconds.
+      - run: npm ci --omit=dev
+
+      - run: npm test
+
+      - name: Read version from manifest
+        id: manifest
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - run: npm run zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mute-tab-v${{ steps.manifest.outputs.version }}
+          path: dist/*.zip
+          if-no-files-found: error

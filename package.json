@@ -1,0 +1,16 @@
+{
+  "name": "mute-tab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: toggle mute on the current tab with a keyboard shortcut.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node tools/make-icons.mjs",
+    "zip": "mkdir -p dist && V=$(node -p \"require('./manifest.json').version\") && rm -f \"dist/mute-tab-v$V.zip\" && zip -qr -FS \"dist/mute-tab-v$V.zip\" manifest.json background.js icons -x '*.DS_Store' && echo \"built dist/mute-tab-v$V.zip\"",
+    "assets": "node store-assets/generate.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}
